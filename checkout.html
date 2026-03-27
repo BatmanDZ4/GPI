@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+margin:0;
+display:flex;
+justify-content:center;
+}
+
+
+.container{
+max-width:800px;
+width:100%;
+padding:30px;
+}
+
+/* CART PREVIEW */
+.cart-preview{
+background:#1a1a1a;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+.item{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:10px;
+}
+
+.item img{
+width:60px;
+height:60px;
+object-fit:contain;
+background:#000;
+border-radius:8px;
+}
+
+.total{
+text-align:right;
+margin-top:10px;
+font-size:18px;
+color:#a020f0;
+}
+
+/* FORM */
+input{
+display:block;
+margin:10px 0;
+padding:12px;
+width:100%;
+background:#222;
+border:none;
+color:white;
+border-radius:8px;
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:12px;
+margin-top:15px;
+background:linear-gradient(45deg,#a020f0,#d580ff);
+border:none;
+cursor:pointer;
+font-weight:bold;
+border-radius:10px;
+}
+
+button:hover{
+opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Finalizare comandă 🛒</h1>
+
+<div class="cart-preview" id="cartPreview"></div>
+<div class="total" id="total"></div>
+
+<h2>Date livrare</h2>
+
+<input placeholder="Nume">
+<input placeholder="Adresă">
+<input placeholder="Telefon">
+
+<button onclick="finish()">Plasează comanda</button>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCheckout(){
+let container = document.getElementById("cartPreview");
+let total = 0;
+
+if(cart.length === 0){
+container.innerHTML = "<p>Coșul este gol</p>";
+return;
+}
+
+cart.forEach(item=>{
+container.innerHTML += `
+<div class="item">
+<img src="${item.img}">
+<div>
+<b>${item.name}</b><br>
+${item.price}€ x ${item.qty}
+</div>
+</div>
+`;
+total += item.price * item.qty;
+});
+
+document.getElementById("total").innerHTML = "Total: " + total + "€";
+}
+
+function finish(){
+if(cart.length === 0){
+alert("Coșul este gol!");
+return;
+}
+
+localStorage.removeItem("cart");
+alert("Comandă plasată cu succes!");
+window.location.href = "index.html";
+}
+
+renderCheckout();
+</script>
+
+</body>
+</html>

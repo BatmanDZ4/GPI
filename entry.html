@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entry PCs</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#0b0b0b;color:#ffffff}
+.wrapper{display:flex}
+.main{flex:1;padding:20px}
+
+/* CART */
+.cart{
+width:300px;
+background:#0f0f0f;
+padding:20px;
+border-left:2px solid #baff2c;
+height:100vh;
+position:sticky;
+top:0;
+overflow-y:auto;
+}
+
+.cart h2{text-align:center;color:#baff2c}
+
+.cart-item{
+display:flex;
+align-items:center;
+background:#1a1a1a;
+margin-bottom:10px;
+padding:10px;
+border-radius:10px;
+gap:10px;
+}
+
+.cart-item img{width:60px;height:60px;object-fit:contain}
+
+.cart-price{color:#baff2c}
+
+.cart-controls button{
+background:#baff2c;
+color:#000000;
+border:none;
+padding:3px 8px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.total{color:#baff2c;text-align:center}
+
+/* GRID */
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+
+/* CARD */
+.card{
+background:#151515;
+padding:20px;
+border-radius:12px;
+transition:.3s;
+}
+.card:hover{box-shadow:0 0 20px #baff2c}
+
+.card img{width:100%;height:160px;object-fit:contain}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:10px;
+margin:5px 0;
+cursor:pointer;
+border:none;
+}
+
+.buy{background:#baff2c;color:#000000}
+.more{
+border:1px solid #baff2c;
+color:#baff2c;
+background:none
+}
+
+/* DETAILS */
+.details{display:none;font-size:14px;color:#e0e0e0}
+
+/* FPS */
+.fps-box{
+background:#1f1f1f;
+padding:10px;
+border-radius:10px;
+margin:10px 0;
+}
+
+.fps{color:#baff2c;font-weight:bold}
+
+.bar{
+height:6px;
+background:#333;
+border-radius:10px;
+margin-top:5px;
+overflow:hidden;
+}
+.bar span{
+display:block;
+height:100%;
+background:#baff2c;
+}
+/* CONFIG */
+.configurator{
+max-width:400px;
+margin:50px auto;
+background:#151515;
+padding:20px;
+border-radius:10px;
+}
+/* CHECKOUT */
+.checkout-btn{
+width:100%;
+margin-top:15px;
+padding:12px;
+background:linear-gradient(45deg,#baff2c,#d4ff70);
+color:#000000;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<div class="main">
+
+<h1>Entry Gaming PCs </h1>
+
+<div class="container">
+
+<!-- PC 1 -->
+<div class="card">
+<img src="entry.png">
+<h2>PLAY 1</h2>
+<p>500€</p>
+
+<div class="fps-box">
+<div class="fps">110 FPS</div>
+<div class="bar"><span style="width:55%"></span></div>
+</div>
+
+<button class="btn buy" onclick="addToCart('PLAY 1',500,'entry.png')">Adaugă în coș</button>
+<button class="btn more" onclick="toggleDetails(this)">Detalii</button>
+
+<div class="details">
+GPU: RTX 3060<br>
+CPU: i5-12400F<br>
+RAM:16GB<br>
+SSD:500GB
+</div>
+</div>
+
+<!-- PC 2 -->
+<div class="card">
+<img src="entry1.png">
+<h2>PLAY 2</h2>
+<p>650€</p>
+
+<div class="fps-box">
+<div class="fps">120 FPS</div>
+<div class="bar"><span style="width:60%"></span></div>
+</div>
+
+<button class="btn buy" onclick="addToCart('PLAY 2',650,'entry1.png')">Adaugă în coș</button>
+<button class="btn more" onclick="toggleDetails(this)">Detalii</button>
+
+<div class="details">
+GPU: RTX 4060<br>
+CPU: i5-14600KF<br>
+RAM:16GB<br>
+SSD:500GB
+</div>
+</div>
+
+<!-- PC 3 -->
+<div class="card">
+<img src="entry2.png">
+<h2>PLAY 3</h2>
+<p>750€</p>
+
+<div class="fps-box">
+<div class="fps">150 FPS</div>
+<div class="bar"><span style="width:80%"></span></div>
+</div>
+
+<button class="btn buy" onclick="addToCart('PLAY 3',750,'entry2.png')">Adaugă în coș</button>
+<button class="btn more" onclick="toggleDetails(this)">Detalii</button>
+
+<div class="details">
+GPU: RTX 4060 Ti<br>
+CPU: Ryzen 5 7500F<br>
+RAM:32GB<br>
+SSD:1TB
+</div>
+</div>
+
+<!-- PC 4 -->
+<div class="card">
+<img src="entry3.png">
+<h2>PLAY 4</h2>
+<p>850€</p>
+
+<div class="fps-box">
+<div class="fps">180 FPS</div>
+<div class="bar"><span style="width:100%"></span></div>
+</div>
+
+<button class="btn buy" onclick="addToCart('PLAY 4',850,'entry3.png')">Adaugă în coș</button>
+<button class="btn more" onclick="toggleDetails(this)">Detalii</button>
+
+<div class="details">
+GPU: RTX 5060<br>
+CPU: Ryzen 5 7600X<br>
+RAM:32GB<br>
+SSD:1TB
+</div>
+</div>
+
+</div>
+
+<h1>Configurator</h1>
+
+<div class="configurator">
+
+<select id="case">
+<option value="0" data-img="entry.png">Basic</option>
+<option value="50" data-img="entry1.png">RGB</option>
+<option value="100" data-img="entry2.png">Premium</option>
+<option value="150" data-img="entry3.png">Ultra</option>
+</select>
+
+<select id="cpu">
+<option value="100">i5</option>
+<option value="200">Ryzen 5</option>
+<option value="300">i7</option>
+</select>
+
+<select id="gpu">
+<option value="300">RTX 3060</option>
+<option value="400">RTX 4060</option>
+<option value="500">RTX 4060 Ti</option>
+</select>
+
+<select id="ram">
+<option value="80">16GB</option>
+<option value="150">32GB</option>
+</select>
+
+<select id="ssd">
+<option value="50">500GB</option>
+<option value="100">1TB</option>
+</select>
+
+<h2>Total: <span id="totalPrice">0</span>€</h2>
+<p>Performanță: <span id="fps">0 FPS</span></p>
+<img id="preview" src="entry.png" style="width:100%">
+
+<button class="btn buy" onclick="addConfigured()">Adaugă configurat</button>
+
+</div>
+
+</div>
+
+<div class="cart">
+<h2>Coș</h2>
+<div id="cartItems"></div>
+<div id="total"></div>
+<button class="checkout-btn" onclick="window.location='checkout.html'">🛒 Finalizează comanda</button>
+</div>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(name, price, img){
+let item = cart.find(i => i.name === name);
+if(item){ item.qty++; }
+else{ cart.push({name,price,img,qty:1}); }
+saveCart(); renderCart();
+}
+
+function changeQty(i,d){
+cart[i].qty+=d;
+if(cart[i].qty<=0) cart.splice(i,1);
+saveCart(); renderCart();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+saveCart(); renderCart();
+}
+
+function toggleDetails(btn){
+let d=btn.nextElementSibling;
+d.style.display=d.style.display==="block"?"none":"block";
+}
+
+function addConfigured(){
+let img = caseSelect.options[caseSelect.selectedIndex].dataset.img;
+cart.push({name:"PC Entry Custom",price:+totalPrice.textContent,img,qty:1});
+saveCart(); renderCart();
+}
+
+function saveCart(){localStorage.setItem("cart", JSON.stringify(cart));}
+
+function renderCart(){
+let list=document.getElementById("cartItems");
+list.innerHTML="";
+let total=0;
+
+cart.forEach((item,i)=>{
+let div=document.createElement("div");
+div.className="cart-item";
+
+div.innerHTML=`
+<img src="${item.img}">
+<div>
+<div>${item.name}</div>
+<div class="cart-price">${item.price}€</div>
+
+<div class="cart-controls">
+<button onclick="changeQty(${i},1)">+</button>
+<button onclick="changeQty(${i},-1)">-</button>
+<button onclick="removeItem(${i})">✖</button>
+</div>
+</div>
+`;
+
+list.appendChild(div);
+total+=item.price*item.qty;
+});
+
+document.getElementById("total").innerHTML=`<div class="total">Total: ${total}€</div>`;
+}
+
+function getFPS(gpu){
+if(gpu==300) return 110;
+if(gpu==400) return 150;
+if(gpu==500) return 180;
+}
+
+function calculate(){
+let total=+cpu.value + +gpu.value + +ram.value + +ssd.value + +caseSelect.value;
+totalPrice.textContent=total;
+fps.textContent=getFPS(gpu.value)+" FPS";
+}
+
+const cpu=document.getElementById("cpu");
+const gpu=document.getElementById("gpu");
+const ram=document.getElementById("ram");
+const ssd=document.getElementById("ssd");
+const caseSelect=document.getElementById("case");
+
+caseSelect.addEventListener("change",()=>{
+preview.src = caseSelect.options[caseSelect.selectedIndex].dataset.img;
+});
+
+document.querySelectorAll("select").forEach(e=>e.addEventListener("change",calculate));
+
+renderCart();
+calculate();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact</title>
+
+
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+}
+
+/* HEADER */
+header{
+text-align:center;
+padding:20px;
+background:#111;
+font-size:24px;
+}
+
+/* CONTAINER */
+.container{
+max-width:1000px;
+margin:40px auto;
+padding:20px;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+/* CARD */
+.card{
+background:#151515;
+padding:20px;
+border-radius:12px;
+}
+
+.card h2{
+color:#a020f0;
+}
+
+/* MAP */
+.map{
+width:100%;
+height:300px;
+border:none;
+border-radius:12px;
+}
+
+/* CONTACT INFO */
+.info{
+margin-top:10px;
+line-height:1.8;
+color:#ccc;
+}
+
+.highlight{
+color:#a020f0;
+font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:20px;
+background:#111;
+margin-top:40px;
+}
+
+@media(max-width:800px){
+.grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">CONTACT</div>
+<nav>
+<a href="index.html">Acasă</a>
+<a href="despre.html">Despre</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<!-- MAP -->
+<div class="card">
+<h2>Locația noastră 📍</h2>
+
+<iframe 
+class="map"
+src="https://maps.google.com/maps?q=Caminul%20Numarul%201%20Strada%20Universitatii%2013%20Suceava&t=&z=17&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+<!-- CONTACT INFO -->
+<div class="card">
+<h2>Date de contact</h2>
+
+<div class="info">
+📞 Telefon: <span class="highlight">0790126858</span><br>
+📧 Email: contact@gamepcpro.ro<br>
+📍 Adresă: Universității 13<br>
+⏰ Program: 09:00 - 18:00<br><br>
+
+💬 Pentru orice întrebare legată de PC-uri sau configurații, ne poți contacta oricând!
+</div>
+
+</div>
+
+</div>
+
+<!-- EXTRA -->
+<div class="card" style="margin-top:20px;">
+<h2>De ce să ne contactezi?</h2>
+<p style="color:#ccc;">
+✔️ Recomandări personalizate<br>
+✔️ Configurații pentru orice buget<br>
+✔️ Suport rapid și profesionist<br>
+✔️ Experiență gaming reală 🎮
+</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 GAMEPC PRO
+</footer>
+
+</body>
+</html>

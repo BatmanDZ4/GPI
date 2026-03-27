@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GamePC PRO</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">GAMEPC PRO</div>
+<nav>
+<a href="index.html">Acasă</a>
+<a href="despre.html">Despre</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="cart-btn" onclick="toggleCart()">🛒</div>
+
+<div class="cart-panel" id="cart">
+<h2>Coș</h2>
+<ul id="cartItems"></ul>
+<p>Total: <span id="total">0</span>€</p>
+</div>
+
+<section class="hero-slider">
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+<video autoplay muted loop>
+<source src="video1.mp4" type="video/mp4">
+</video>
+
+<div class="overlay">
+<h1 class="fade">Entry Gaming</h1>
+<p class="fade delay">Perfect pentru început</p>
+<a href="entry.html"><button class="fade delay2">Vezi PC</button></a>
+</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+<video autoplay muted loop>
+<source src="video2.mp4" type="video/mp4">
+</video>
+
+<div class="overlay">
+<h1 class="fade">Mid Performance</h1>
+<p class="fade delay">Echilibru perfect</p>
+<a href="mid.html"><button class="fade delay2">Vezi PC</button></a>
+</div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+<video autoplay muted loop>
+<source src="video3.mp4" type="video/mp4">
+</video>
+
+<div class="overlay">
+<h1 class="fade">High-End Power</h1>
+<p class="fade delay">Performanță maximă</p>
+<a href="high.html"><button class="fade delay2">Vezi PC</button></a>
+</div>
+</div>
+
+<!-- ARROWS -->
+<div class="arrow left" onclick="prevSlide()">❮</div>
+<div class="arrow right" onclick="nextSlide()">❯</div>
+
+<!-- DOTS -->
+<div class="dots">
+<span onclick="goToSlide(0)"></span>
+<span onclick="goToSlide(1)"></span>
+<span onclick="goToSlide(2)"></span>
+</div>
+
+</section>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let dots = document.querySelectorAll(".dots span");
+let index = 0;
+
+function showSlide(i){
+slides.forEach(s => s.classList.remove("active"));
+dots.forEach(d => d.classList.remove("active"));
+
+slides[i].classList.add("active");
+dots[i].classList.add("active");
+}
+
+function nextSlide(){
+index = (index + 1) % slides.length;
+showSlide(index);
+}
+
+function prevSlide(){
+index = (index - 1 + slides.length) % slides.length;
+showSlide(index);
+}
+
+function goToSlide(i){
+index = i;
+showSlide(index);
+}
+
+setInterval(nextSlide, 5000);
+showSlide(index);
+
+// CART
+function toggleCart(){
+document.getElementById('cart').classList.toggle('active');
+}
+</script>
+
+</body>
+</html>
